@@ -85,7 +85,7 @@
             "app-dir": ".Build",
             "cms-package-dir": "{$vendor-dir}/typo3/cms",
             "extension-key": "database_export_anonymized",
-            "version": "1.0.0",
+            "version": "0.1.0",
             "web-dir": ".Build/public"
         }
     },
