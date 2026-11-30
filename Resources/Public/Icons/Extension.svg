@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!--
+    Glyphs: "database" and "hat-glasses" from Lucide (https://lucide.dev), ISC License
+
+    Copyright (c) Lucide Icons and Contributors
+
+    Permission to use, copy, modify, and/or distribute this software for any
+    purpose with or without fee is hereby granted, provided that the above
+    copyright notice and this permission notice appear in all copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+    WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+    MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+    ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+    WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+    ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+    OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+  -->
+  <path fill="#0C1C27" d="M0 0h64v64H0z"/>
+  <g transform="translate(8 8) scale(2)" fill="none" stroke="#00D4DF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- database, cut open at the bottom right like Lucide's database-* variants -->
+    <ellipse cx="12" cy="5" rx="9" ry="3"/>
+    <path d="M21 10V5"/>
+    <path d="M3 12A9 3 0 0 0 9.5 14.88"/>
+    <path d="M3 5V19A9 3 0 0 0 8.5 21.76"/>
+    <!-- hat-glasses as badge -->
+    <g transform="translate(9.6 10.4) scale(0.6)" stroke-width="2.9">
+      <path d="M14 18a2 2 0 0 0-4 0"/>
+      <path d="m19 11-2.11-6.657a2 2 0 0 0-2.752-1.148l-1.276.61A2 2 0 0 1 12 4H8.5a2 2 0 0 0-1.925 1.456L5 11"/>
+      <path d="M2 11h20"/>
+      <circle cx="17" cy="18" r="3"/>
+      <circle cx="7" cy="18" r="3"/>
+    </g>
+  </g>
+</svg>

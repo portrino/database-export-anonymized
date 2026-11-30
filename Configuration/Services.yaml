@@ -1,0 +1,18 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Portrino\DatabaseExportAnonymized\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/Core/*'
+      - '../Classes/Preset/*'
+
+  Portrino\DatabaseExportAnonymized\Command\ExportAnonymizedCommand:
+    tags:
+      - name: 'console.command'
+        command: 'database:export-anonymized'
+        description: 'Exports the database to stdout like database:export, with personal data replaced by fake data.'
+        schedulable: false

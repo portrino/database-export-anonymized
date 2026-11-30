@@ -1,0 +1,7 @@
+/.Build
+/.idea
+/var
+/.env*
+/.php-cs-fixer.cache
+/.sloppy-health.json
+/composer.lock

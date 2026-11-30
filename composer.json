@@ -1,0 +1,183 @@
+{
+    "name": "portrino/database-export-anonymized",
+    "description": "Anonymized Database Export - Exports the TYPO3 database to stdout like database:export, with personal data replaced by fake data",
+    "license": "GPL-2.0-or-later",
+    "type": "typo3-cms-extension",
+    "keywords": [
+        "TYPO3",
+        "extension",
+        "database",
+        "export",
+        "anonymize",
+        "gdpr",
+        "mysqldump",
+        "faker"
+    ],
+    "authors": [
+        {
+            "name": "Axel B\u00f6swetter",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "druidfi/mysqldump-php": "^2.0",
+        "fakerphp/faker": "^1.23",
+        "symfony/console": "^6.4 || ^7.0",
+        "typo3/cms-core": "^12.4 || ^13.4 || ^14.3"
+    },
+    "require-dev": {
+        "ext-mysqli": "*",
+        "a9f/fractor-composer-json": "^1.0",
+        "a9f/typo3-fractor": "^1.0",
+        "armin/editorconfig-cli": "^2.2",
+        "ergebnis/composer-normalize": "^2.30",
+        "friendsofphp/php-cs-fixer": "^3.14",
+        "helmich/typo3-typoscript-lint": "^3.1",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^10.5 || ^11.5",
+        "rector/rector": "~2.8.5",
+        "seld/jsonlint": "^1.9",
+        "shipmonk/composer-dependency-analyser": "^1.8",
+        "spaze/phpstan-disallowed-calls": "^4.0",
+        "ssch/typo3-rector": "^3.0",
+        "tomasvotruba/cognitive-complexity": "^1.0",
+        "tomasvotruba/type-coverage": "^2.0",
+        "typo3/cms-felogin": "^12.4 || ^13.4 || ^14.3",
+        "typo3/coding-standards": "^0.9",
+        "typo3/testing-framework": "^8.2 || ^9.7"
+    },
+    "suggest": {
+        "johnykvsky/quidam": "Seedable fake data generator for PHP 8.4+, used instead of fakerphp/faker once an adapter exists"
+    },
+    "autoload": {
+        "psr-4": {
+            "Portrino\\DatabaseExportAnonymized\\": "Classes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Portrino\\DatabaseExportAnonymized\\Tests\\": "Tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "a9f/fractor-extension-installer": true,
+            "ergebnis/composer-normalize": true,
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
+        },
+        "bin-dir": ".Build/bin",
+        "platform": {
+            "php": "8.2.0"
+        },
+        "vendor-dir": ".Build/vendor"
+    },
+    "extra": {
+        "typo3/cms": {
+            "Package": {
+                "providesPackages": {}
+            },
+            "app-dir": ".Build",
+            "cms-package-dir": "{$vendor-dir}/typo3/cms",
+            "extension-key": "database_export_anonymized",
+            "version": "1.0.0",
+            "web-dir": ".Build/public"
+        }
+    },
+    "scripts": {
+        "ci": [
+            "@ci:composer",
+            "@ci:static"
+        ],
+        "ci:composer": [
+            "@ci:composer:analyze-dependencies",
+            "@ci:composer:audit",
+            "@ci:composer:normalize",
+            "@ci:composer:psr-verify"
+        ],
+        "ci:composer:analyze-dependencies": "./.Build/bin/composer-dependency-analyser --config=./Build/composer-dependency-analyser.php",
+        "ci:composer:audit": "@composer audit --abandoned=ignore --ignore-unreachable",
+        "ci:composer:normalize": "@composer normalize --no-check-lock --dry-run",
+        "ci:composer:psr-verify": "@composer dumpautoload --optimize --strict-psr",
+        "ci:editorconfig:lint": "./.Build/bin/ec --git-only --git-only-cmd=\"git ls-files -- . ':!:.ddev'\"",
+        "ci:fractor": "./.Build/bin/fractor process --ansi --config ./Build/fractor.php --dry-run --no-progress-bar",
+        "ci:json:lint": "find . ! -path '*.Build/*' ! -path './.ddev/*' ! -path '*node_modules/*' -name '*.json' | xargs -r php .Build/bin/jsonlint -q",
+        "ci:php": [
+            "@ci:php:cs-fixer",
+            "@ci:php:lint",
+            "@ci:php:rector",
+            "@ci:php:stan"
+        ],
+        "ci:php:cs-fixer": "./.Build/bin/php-cs-fixer fix --config ./Build/php-cs-fixer.php -v --dry-run --using-cache no --diff",
+        "ci:php:lint": "find .*.php *.php Classes Configuration Tests -name '*.php' -print0 | xargs -r -0 -n 1 -P 4 php -l",
+        "ci:php:rector": "./.Build/bin/rector process --ansi --config ./Build/rector.php --dry-run --no-progress-bar",
+        "ci:php:stan": "./.Build/bin/phpstan analyse -c ./Build/phpstan.neon --no-progress",
+        "ci:static": [
+            "@ci:fractor",
+            "@ci:json:lint",
+            "@ci:php:cs-fixer",
+            "@ci:php:lint",
+            "@ci:php:stan",
+            "@ci:ts:lint",
+            "@ci:yaml:lint"
+        ],
+        "ci:ts:lint": "[ -d Configuration/ ] && ./.Build/bin/typoscript-lint -c ./Build/typoscript-lint.yaml --ansi -n --fail-on-warnings -vvv Configuration/ || echo 'No TypoScript files found.'",
+        "ci:yaml:lint": "find . ! -path '*.Build/*' ! -path './.ddev/*' ! -path '*node_modules/*' -regextype egrep -regex '.*.ya?ml$' | xargs -r php ./.Build/bin/yaml-lint",
+        "fix": [
+            "@fix:fractor",
+            "@fix:php"
+        ],
+        "fix:fractor": "./.Build/bin/fractor process --ansi --config ./Build/fractor.php --no-progress-bar",
+        "fix:php": [
+            "@fix:php:cs",
+            "@fix:php:rector"
+        ],
+        "fix:php:cs": "./.Build/bin/php-cs-fixer fix --config ./Build/php-cs-fixer.php",
+        "fix:php:rector": "./.Build/bin/rector process --ansi --config ./Build/rector.php --no-progress-bar",
+        "prepare-release": [
+            "rm -rf .Build",
+            "rm -rf .claude",
+            "rm -rf .forgejo",
+            "rm -rf .github",
+            "rm -rf Build",
+            "rm -rf Tests",
+            "rm .editorconfig",
+            "rm .gitattributes",
+            "rm .gitignore",
+            "rm AGENTS.md",
+            "rm CLAUDE.md"
+        ],
+        "test": [
+            "@test:unit",
+            "@test:functional"
+        ],
+        "test:functional": "./.Build/bin/phpunit -c ./Build/phpunit-functional.xml.dist",
+        "test:unit": "@test:unit:coverage --no-coverage",
+        "test:unit:coverage": "./.Build/bin/phpunit -c ./Build/phpunit.xml.dist"
+    },
+    "scripts-descriptions": {
+        "ci": "Runs all dynamic and static code checks.",
+        "ci:composer:normalize": "Checks the composer.json.",
+        "ci:composer:psr-verify": "Verifies PSR-4 namespace correctness.",
+        "ci:json:lint": "Lints the JSON files.",
+        "ci:php": "Runs all static checks for the PHP files.",
+        "ci:php:copypaste": "Checks for copy'n'pasted PHP code.",
+        "ci:php:cs-fixer": "Checks the code style with the PHP Coding Standards Fixer (PHP-CS-Fixer).",
+        "ci:php:lint": "Lints the PHP files for syntax errors.",
+        "ci:php:stan": "Checks the PHP types using PHPStan.",
+        "ci:static": "Runs all static code checks (syntax, style, types).",
+        "ci:ts:lint": "Lints the TypoScript files.",
+        "ci:yaml:lint": "Lints the YAML files.",
+        "fix": "Runs all fixers",
+        "fix:php": "Runs all fixers for the PHP code.",
+        "fix:php:cs": "Fixes the code style with PHP-CS-Fixer.",
+        "test": "Runs the unit and functional tests.",
+        "test:functional": "Runs the functional tests (needs a MySQL/MariaDB database, DDEV defaults in Build/phpunit-functional.xml.dist).",
+        "test:unit": "Runs the unit tests."
+    }
+}

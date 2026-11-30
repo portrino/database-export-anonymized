@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # Keeps the SHA-pinned actions and their version comments up to date
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "[TASK]"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  # Only composer.json is committed (no composer.lock), so Dependabot only proposes widening a
+  # constraint when a new major is out of range, e.g. "^1.23" -> "^1.23 || ^2.0"
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+    versioning-strategy: widen
+    allow:
+      - dependency-type: production
+    commit-message:
+      prefix: "[TASK]"
