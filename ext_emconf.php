@@ -6,7 +6,7 @@
 
 $EM_CONF[$_EXTKEY] = [
     'title' => 'Anonymized Database Export',
-    'description' => 'Exports the TYPO3 database to stdout like database:export, with personal data replaced by fake data',
+    'description' => 'Exports the TYPO3 database to stdout like database:export, with personal data replaced by fake data. Composer installations only.',
     'category' => 'be',
     'state' => 'beta',
     'author' => 'portrino GmbH',

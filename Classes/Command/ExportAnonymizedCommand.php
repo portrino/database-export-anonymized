@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Portrino\DatabaseExportAnonymized\Command;
 
+use Druidfi\Mysqldump\Mysqldump;
+use Faker\Factory;
 use Portrino\DatabaseExportAnonymized\Core\Config\AnonymizerConfig;
 use Portrino\DatabaseExportAnonymized\Core\Dump\Exporter;
 use Portrino\DatabaseExportAnonymized\Database\CredentialsFactory;
@@ -34,6 +36,11 @@ final class ExportAnonymizedCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $stderr = $output instanceof ConsoleOutputInterface ? $output->getErrorOutput() : $output;
+        // a classic mode (TER) installation lacks the Composer dependencies
+        if (!class_exists(Mysqldump::class) || !class_exists(Factory::class)) {
+            $stderr->writeln('<error>The export needs druidfi/mysqldump-php and fakerphp/faker, install the extension with Composer</error>');
+            return Command::FAILURE;
+        }
         try {
             $config = $this->loadConfig($input->getOption('config'), $stderr)
                 ->exclude(...self::strings($input->getOption('exclude')))
